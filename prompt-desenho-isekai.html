@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Passo a passo completo para virar desenho animado no Higgsfield Isekai, com bônus grátis do primeiro acesso e prompt pronto para copiar." />
+<link rel="icon" href="data:," />
+<title>Vire desenho animado igual ao vídeo do conversível — Higgsfield Isekai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --bg2:#121216;
+    --card:#17171c;
+    --card2:#1e1e25;
+    --line:#2b2b34;
+    --text:#f5f2e8;
+    --muted:#b8b4a8;
+    --yellow:#ffd60a;
+    --yellow-dark:#1a1600;
+    --green:#7ee787;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(255,214,10,.16), transparent 60%),
+      radial-gradient(700px 420px at -10% 240px, rgba(255,140,0,.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:28px 18px 56px}
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.12;margin:0}
+  p{margin:0}
+  a{color:var(--yellow)}
+  strong{color:#fff}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.45);
+    color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:.04em;
+    padding:7px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  h1{font-size:clamp(32px,7.2vw,52px);font-weight:900;letter-spacing:-.02em}
+  h1 .hl{color:var(--yellow)}
+  .subtitle{margin-top:16px;font-size:clamp(17px,4.4vw,20px);color:var(--muted);max-width:62ch}
+  .subtitle strong{color:var(--text)}
+
+  section{margin-top:38px}
+  h2{font-size:clamp(24px,5.6vw,34px);font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+  h2 .hl{color:var(--yellow)}
+  .section-intro{color:var(--muted);margin-bottom:18px}
+
+  /* Bonus box */
+  .bonus{
+    background:linear-gradient(160deg, rgba(255,214,10,.14), rgba(255,214,10,.04) 55%), var(--card);
+    border:2px solid var(--yellow);
+    border-radius:var(--radius);
+    padding:24px 20px;
+    box-shadow:0 18px 44px rgba(255,214,10,.10);
+  }
+  .bonus h2{font-size:clamp(23px,5.4vw,31px)}
+  .bonus .lead{color:#efe9d6;margin:10px 0 18px}
+  .offers{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .offers li{
+    background:rgba(0,0,0,.38);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .offers li.star{border-color:rgba(255,214,10,.65);background:rgba(255,214,10,.10)}
+  .offers .ico{font-size:20px;line-height:1.3;flex:0 0 auto}
+  .offers .name{font-weight:800;color:#fff}
+  .offers .desc{color:var(--muted);font-size:15.5px}
+  .offers .free{color:var(--yellow);font-weight:700}
+  .warn{
+    margin-top:16px;background:rgba(0,0,0,.35);border:1px dashed rgba(255,214,10,.55);
+    border-radius:14px;padding:14px 16px;font-size:15.5px;color:#efe9d6;
+  }
+
+  /* Steps */
+  .route-tag{
+    display:inline-block;background:var(--yellow);color:var(--yellow-dark);
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:13px;letter-spacing:.06em;
+    padding:5px 12px;border-radius:8px;margin-bottom:12px;text-transform:uppercase;
+  }
+  .route-tag.alt{background:transparent;color:var(--yellow);border:1.5px solid var(--yellow)}
+  ol.steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:12px}
+  ol.steps li{
+    counter-increment:step;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 18px 18px 66px;position:relative;
+  }
+  ol.steps li::before{
+    content:counter(step);
+    position:absolute;left:16px;top:16px;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--yellow);color:var(--yellow-dark);
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ol.steps .t{font-weight:700;color:#fff}
+  ol.steps .d{color:var(--muted);font-size:16px;margin-top:2px}
+  .ui{
+    display:inline-block;background:var(--card2);border:1px solid var(--line);
+    border-radius:7px;padding:1px 8px;font-weight:700;color:#fff;font-size:.94em;white-space:nowrap;
+  }
+  .note{
+    margin-top:14px;background:rgba(126,231,135,.08);border:1px solid rgba(126,231,135,.35);
+    border-radius:14px;padding:15px 17px;color:#e6f5e6;font-size:16px;
+  }
+
+  /* Prompts */
+  .prompt-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;margin-top:16px;
+  }
+  .prompt-card h3{font-size:20px;font-weight:800;margin-bottom:4px}
+  .prompt-card .hint{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .prompt-text{
+    background:#0a0a0c;border:1px solid var(--line);border-radius:14px;
+    padding:16px;font-size:15.5px;line-height:1.65;color:#e9e4d4;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .copy-btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;min-height:58px;margin-top:14px;
+    background:var(--yellow);color:var(--yellow-dark);border:0;border-radius:14px;
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:18px;cursor:pointer;
+    padding:14px 18px;transition:transform .12s ease, background .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .copy-btn:active{transform:scale(.985)}
+  .copy-btn.copied{background:var(--green);color:#06280f}
+  .copy-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+  /* Tips */
+  .tips{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .tips li{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:17px 18px 17px 54px;position:relative;color:var(--muted);
+  }
+  .tips li strong{color:#fff}
+  .tips .ico{position:absolute;left:17px;top:15px;font-size:21px}
+
+  /* CTA */
+  .cta{
+    background:linear-gradient(160deg, rgba(255,214,10,.16), rgba(255,214,10,.03) 60%), var(--card);
+    border:2px solid var(--yellow);border-radius:24px;padding:28px 22px;text-align:center;
+  }
+  .cta h2{margin-bottom:12px}
+  .cta p{color:#e9e4d4;max-width:56ch;margin:0 auto}
+  .cta-btns{display:grid;gap:12px;margin-top:22px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:58px;padding:14px 20px;border-radius:14px;text-decoration:none;
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:17.5px;text-align:center;
+  }
+  .btn.primary{background:var(--yellow);color:var(--yellow-dark)}
+  .btn.ghost{background:transparent;color:var(--yellow);border:2px solid var(--yellow)}
+  .btn:active{transform:scale(.985)}
+  footer{
+    margin-top:40px;text-align:center;color:var(--muted);font-size:16px;
+    border-top:1px solid var(--line);padding-top:24px;
+  }
+  @media (min-width:640px){
+    .wrap{padding:44px 24px 72px}
+    .bonus,.prompt-card{padding:28px}
+    .cta{padding:38px 34px}
+    .cta-btns{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .copy-btn,.btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <span class="pill">✏️ Você comentou DESENHO — aqui está o passo a passo</span>
+  <h1>🎬 Vire desenho animado igual ao vídeo do <span class="hl">conversível</span></h1>
+  <p class="subtitle">Esse vídeo foi feito no <strong>Higgsfield Isekai</strong>: você entra com as suas fotos e a IA te redesenha dentro de uma cena animada pronta, no estilo desenho 3D. Abaixo está o passo a passo completo e o prompt pra copiar.</p>
+
+  <section class="bonus" aria-labelledby="bonus-title">
+    <h2 id="bonus-title">🎁 Antes de tudo: resgate os bônus grátis do primeiro acesso</h2>
+    <p class="lead">Assim que criar sua conta no Higgsfield, <strong>não gere nada ainda</strong>. Primeiro clique no botão <span class="ui">Offers</span> no topo da tela e resgate o que estiver disponível clicando em <span class="ui">Get</span> em cada oferta. Na tela de 14/12/2026 aparecia:</p>
+    <ul class="offers">
+      <li class="star">
+        <span class="ico" aria-hidden="true">⭐</span>
+        <span><span class="name">Higgsfield Isekai</span> — <span class="free">1 geração grátis</span> <span class="desc">(válida por 6 dias)</span><br><span class="desc">← é essa que faz o desenho!</span></span>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true">🖼️</span>
+        <span><span class="name">Nano Banana 3</span> — <span class="free">5 gerações grátis de imagem</span> <span class="desc">(6 dias)</span></span>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true">🎵</span>
+        <span><span class="name">Musical Cards</span> — <span class="free">2 gerações grátis</span> <span class="desc">(17 dias)</span></span>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true">🚀</span>
+        <span><span class="name">3 dias de MCP grátis</span> <span class="desc">— modelos top ilimitados nesse período</span></span>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true">🏷️</span>
+        <span><span class="name">Até 70% OFF nos planos</span> <span class="desc">, por tempo limitado</span></span>
+      </li>
+    </ul>
+    <p class="warn">⚠️ As ofertas mudam por conta e por data, e têm prazo pra expirar. Confira o que aparece na sua tela em <strong>Offers</strong> e resgate antes de gerar — <strong>bônus não resgatado é bônus perdido</strong>.</p>
+  </section>
+
+  <section aria-labelledby="rota-a">
+    <span class="route-tag">Rota A · Cena pronta</span>
+    <h2 id="rota-a">Passo a passo — a mais fácil <span class="hl">(foi a do vídeo)</span></h2>
+    <p class="section-intro">Você não precisa gravar nem animar nada: escolhe uma cena pronta da biblioteca e entra nela com as suas fotos.</p>
+    <ol class="steps">
+      <li><span class="t">Crie sua conta gratuita no Higgsfield</span> <span class="d">e resgate os bônus em <span class="ui">Offers</span> → <span class="ui">Get</span>.</span></li>
+      <li><span class="t">No menu do topo, abra <span class="ui">Video</span></span> <span class="d">e no campo <span class="ui">Model</span> escolha <strong>Higgsfield Isekai</strong>.</span></li>
+      <li><span class="t">Na biblioteca de cenas (Motion Library), abra a aba <span class="ui">Couple</span> (casal)</span> <span class="d">e escolha uma cena de passeio de carro — ou qualquer cena que combine com você.</span></li>
+      <li><span class="t">Clique em <span class="ui">Recreate</span>.</span> <span class="d">Vão aparecer os espaços de foto, um pra cada personagem.</span></li>
+      <li><span class="t">Envie uma foto nítida por pessoa, com o rosto bem visível</span> <span class="d">(JPG, PNG ou HEIC). Foto de casal junto não serve: é uma foto pra cada personagem.</span></li>
+      <li><span class="t">Confira se a geração grátis está ativada</span> <span class="d">(<span class="ui">Use free generation</span> / <span class="ui">Generate Free</span>) e clique em gerar.</span></li>
+      <li><span class="t">Espere renderizar, baixe em <span class="ui">My generations</span> / <span class="ui">History</span></span> <span class="d">e poste marcando <strong>@josuesantostech</strong> pra eu ver!</span></li>
+    </ol>
+    <p class="note">💡 Na cena pronta <strong>não precisa de prompt de texto</strong>: a cena já traz o movimento, a câmera e o estilo. Seu trabalho é só escolher boas fotos.</p>
+  </section>
+
+  <section aria-labelledby="rota-b">
+    <span class="route-tag alt">Rota B · Seu vídeo de referência</span>
+    <h2 id="rota-b">Quer usar <span class="hl">seu próprio vídeo</span> de referência? <span style="color:var(--muted);font-size:.62em;font-weight:700">(com prompt)</span></h2>
+    <p class="section-intro">Também dá pra pegar qualquer vídeo animado que você já tem e trocar os personagens pelas suas fotos. Aí sim entra o prompt:</p>
+    <ol class="steps">
+      <li><span class="t">Em <span class="ui">Video</span> → <span class="ui">Model</span> → Higgsfield Isekai, clique em <span class="ui">Add animation</span></span> <span class="d">e envie um vídeo animado de referência de <strong>4 a 30 segundos</strong> (MP4 ou MOV). Se for maior, corte o melhor trecho antes.</span></li>
+      <li><span class="t">Em <span class="ui">Add people or places</span>, envie as fotos das pessoas</span> <span class="d">(até 10 imagens somando pessoas e lugares).</span></li>
+      <li><span class="t">Ligue a chave <span class="ui">Prompt</span> e cole o prompt abaixo</span> <span class="d">, trocando os trechos entre <strong>[colchetes]</strong> pela sua descrição.</span></li>
+      <li><span class="t">Ative a geração grátis, gere e baixe.</span></li>
+    </ol>
+
+    <div class="prompt-card">
+      <h3>🇺🇸 Prompt em inglês <span style="color:var(--yellow)">(recomendado)</span></h3>
+      <p class="hint">Troque os trechos entre [colchetes] pela descrição de vocês antes de gerar.</p>
+      <div class="prompt-text" id="prompt-en">Replace the couple in the reference animation with the people in the uploaded photos. The driver is [describe the man: age, hair, skin tone, clothes] and the passenger is [describe the woman: age, hair, skin tone, clothes]. Keep exactly the same 3D animated movie style, the same convertible car, the same autumn road with orange and red trees, the same camera movement, timing and every action of the original scene: driving, smiling at each other, looking at the phone, eating snacks, fixing makeup and finally resting her head on his shoulder at sunset. The faces must clearly match the uploaded photos in every frame. No extra people, no duplicated characters, no text, no watermark.</div>
+      <button type="button" class="copy-btn" data-copy="prompt-en">📋 Copiar prompt em inglês</button>
+    </div>
+
+    <div class="prompt-card">
+      <h3>🇧🇷 Prompt em português</h3>
+      <p class="hint">A mesma coisa, pra quem prefere ajustar o texto em português.</p>
+      <div class="prompt-text" id="prompt-pt">Substitua o casal da animação de referência pelas pessoas das fotos enviadas. O motorista é [descreva o homem: idade, cabelo, tom de pele, roupa] e a passageira é [descreva a mulher: idade, cabelo, tom de pele, roupa]. Mantenha exatamente o mesmo estilo de desenho 3D, o mesmo carro conversível, a mesma estrada de outono com árvores laranja e vermelhas, o mesmo movimento de câmera, o tempo e todas as ações da cena original: dirigindo, sorrindo um pro outro, olhando o celular, comendo salgadinho, retocando a maquiagem e, no fim, ela encostando a cabeça no ombro dele no pôr do sol. Os rostos precisam combinar claramente com as fotos enviadas em todos os quadros. Sem pessoas extras, sem personagens duplicados, sem texto, sem marca d'água.</div>
+      <button type="button" class="copy-btn" data-copy="prompt-pt">📋 Copiar prompt em português</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="dicas">
+    <h2 id="dicas">Dicas pra <span class="hl">não desperdiçar</span> a geração grátis</h2>
+    <ul class="tips">
+      <li><span class="ico" aria-hidden="true">📸</span><strong>Foto boa = desenho parecido.</strong> Rosto de frente, boa luz, sem óculos escuros, sem outra pessoa na foto.</li>
+      <li><span class="ico" aria-hidden="true">🎯</span><strong>Não gaste a geração grátis com teste curto:</strong> prepare tudo antes e gere a cena completa.</li>
+      <li><span class="ico" aria-hidden="true">🔁</span><strong>Se o rosto sair diferente,</strong> troque a foto por uma mais nítida antes de mexer no prompt.</li>
+    </ul>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Quer um vídeo assim pra sua marca, <span class="hl">sem você precisar fazer?</span></h2>
+    <p>Eu produzo vídeos com IA pra empresas e criadores: comercial, desenho animado, personagem da sua marca e muito mais.</p>
+    <div class="cta-btns">
+      <a class="btn primary" href="https://josuesantosia.com.br" target="_blank" rel="noopener">Conhecer meu trabalho →</a>
+      <a class="btn ghost" href="https://instagram.com/josuesantostech" target="_blank" rel="noopener">Seguir @josuesantostech →</a>
+    </div>
+  </section>
+
+  <footer>Fez o seu? Posta e me marca. Toda semana tem prompt novo por aqui. 🚀</footer>
+
+</main>
+
+<script>
+(function () {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    var original = btn.textContent;
+    var timer = null;
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.textContent.trim();
+      function done(ok) {
+        btn.classList.toggle('copied', ok);
+        btn.textContent = ok ? '✅ Prompt copiado! É só colar lá' : '⚠️ Não copiou — segure o texto e copie';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.textContent = original;
+        }, 2600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
