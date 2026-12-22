@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt CINEMA — São Paulo, o Vórtice | Josué Santos Tech</title>
+<meta name="description" content="Prompt completo da cena de cinema com IA: São Paulo, o Vórtice. Seedance 2.6, 30 segundos, dois personagens consistentes, câmeras de Hollywood e CTA falado.">
+<style>
+:root{--bg:#07080d;--bg2:#0d0f18;--card:#12141f;--line:#262a3d;--gold:#f5b301;--gold2:#ffd34d;--red:#e63329;--txt:#f4f5f9;--mut:#a7adc2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:var(--gold2)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(7,8,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.topbar img{height:38px;width:auto}
+.topbar a.btn-small{background:var(--gold);color:#141414;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:14px}
+.hero{position:relative;text-align:center;padding:64px 0 48px;background:radial-gradient(ellipse 80% 55% at 50% -5%,rgba(245,179,1,.28),transparent 60%),radial-gradient(ellipse 60% 45% at 85% 30%,rgba(230,51,41,.20),transparent 60%),linear-gradient(180deg,#0d0f18,#07080d)}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.05;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+h1 .gold{background:linear-gradient(92deg,var(--gold),var(--gold2),#fff2c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .red{color:var(--red)}
+.sub{max-width:680px;margin:20px auto 0;color:var(--mut);font-size:clamp(16px,2.6vw,19px)}
+.sub b{color:var(--txt)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141414;font-weight:900;font-size:17px;text-decoration:none;padding:16px 30px;border-radius:14px;box-shadow:0 10px 34px rgba(245,179,1,.35);border:0;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none;font-weight:700}
+.hero-meta{margin-top:22px;color:var(--mut);font-size:14px}
+.hero-meta b{color:var(--gold2)}
+section{padding:52px 0}
+h2{font-size:clamp(25px,4.5vw,38px);font-weight:900;line-height:1.15;margin-bottom:14px}
+h2 .gold{color:var(--gold)}
+.lead{color:var(--mut);max-width:720px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .ico{font-size:30px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15px}
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 52px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:18px;top:14px;color:#141414;background:var(--gold);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+.checks b{color:var(--gold2)}
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.char{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.char img{width:100%;height:auto;display:block;background:#fff}
+.char .info{padding:20px}
+.char h3{font-size:19px;margin-bottom:6px}
+.char p{color:var(--mut);font-size:15px}
+.tag{display:inline-block;background:rgba(245,179,1,.14);color:var(--gold2);border:1px solid rgba(245,179,1,.45);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.tag.red{background:rgba(230,51,41,.14);color:#ff8a80;border-color:rgba(230,51,41,.5)}
+.audio-box{background:linear-gradient(135deg,rgba(245,179,1,.14),rgba(230,51,41,.12));border:1px solid rgba(245,179,1,.4);border-radius:20px;padding:26px;text-align:center}
+.audio-box .frase{font-size:clamp(19px,3.4vw,26px);font-weight:900;line-height:1.35;margin:10px 0 18px}
+audio{width:100%;max-width:520px}
+.steps{counter-reset:step;list-style:none;display:grid;gap:14px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 20px 74px;position:relative}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141414;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--gold2)}
+.steps code{background:#0a0c14;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:14px;color:#ffd34d;word-break:break-word}
+.prompt-box{background:#0a0c14;border:1px solid rgba(245,179,1,.45);border-radius:20px;overflow:hidden}
+.prompt-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);background:rgba(245,179,1,.07)}
+.prompt-head b{font-size:17px}
+pre{white-space:pre-wrap;word-break:break-word;padding:22px;font-size:14.5px;line-height:1.65;color:#e8ebf5;max-height:560px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.set .v{font-size:26px;font-weight:900;color:var(--gold2)}
+.set .k{color:var(--mut);font-size:14px;margin-top:4px}
+.warn{background:rgba(230,51,41,.10);border:1px solid rgba(230,51,41,.45);border-radius:16px;padding:20px 22px;margin-top:22px}
+.warn b{color:#ff8a80}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;font-size:16px}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+.final{text-align:center;background:radial-gradient(ellipse 75% 60% at 50% 110%,rgba(245,179,1,.30),transparent 65%),linear-gradient(180deg,var(--bg),#0d0f18);padding:64px 0 72px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;color:var(--mut);font-size:14px}
+footer img{height:44px;width:auto;margin-bottom:12px}
+@media(max-width:560px){.steps li{padding-left:64px}.btn{width:100%;text-align:center}.cta-row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="wrap">
+<img src="logo.png" alt="Josué Santos Tech">
+<a class="btn-small" href="https://josuesantosia.com.br">josuesantosia.com.br</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<span class="badge">🎬 Prompt completo · Seedance 2.6</span>
+<h1>São Paulo<br><span class="gold">O Vórtice</span></h1>
+<p class="sub">Um vórtice dourado se abre no meio da Avenida Paulista… e dois heróis fecham ele. <b>Cena de cinema feita com IA</b>, com câmeras e ângulos de Hollywood, personagens consistentes do início ao fim e <b>CTA falado no final</b>. O prompt inteiro está aqui — é só copiar e gerar.</p>
+<div class="cta-row">
+<a class="btn" href="#prompt">Quero o prompt completo 👇</a>
+<a class="btn btn-ghost" href="#passo-a-passo">Ver o passo a passo</a>
+</div>
+<p class="hero-meta"><b>30 segundos</b> · vertical 9:16 · <b>2 co-protagonistas</b> · lip-sync em português</p>
+</div></div>
+
+<section><div class="wrap">
+<h2>Por que essa cena <span class="gold">prende até o fim</span></h2>
+<p class="lead">Não é um vídeo qualquer de IA: é direção de cinema escrita dentro do prompt, segundo a segundo.</p>
+<div class="grid">
+<div class="card"><div class="ico">🎥</div><h3>Câmeras de Hollywood</h3><p>Lentes 24mm, 35mm, 85mm e 135mm, contra-plongée, plongée, ângulo holandês, órbita 360° e câmera voando entre carros. Nada de ângulo de celular.</p></div>
+<div class="card"><div class="ico">🦸</div><h3>Dois heróis explorados ao máximo</h3><p>Ele com poder dourado, ela despertando poder vermelho-cobre combinando com o cabelo. Contato visual, mão segurada no caos, costas com costas na batalha.</p></div>
+<div class="card"><div class="ico">🧬</div><h3>Personagens consistentes</h3><p>Trava de identidade com character sheet: mesmo rosto, mesma roupa, sem duplicar e sem trocar de personagem no meio do vídeo.</p></div>
+<div class="card"><div class="ico">🎙️</div><h3>CTA falado com a sua voz</h3><p>No final ele olha pra câmera e fala a chamada com lip-sync perfeito, apontando pros comentários. É o que transforma view em comentário.</p></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>O que você <span class="gold">recebe aqui</span></h2>
+<ul class="checks">
+<li><b>Prompt completo do Seedance 2.6</b> — 30 segundos, cena inteira segundo a segundo, pronto pra copiar e colar.</li>
+<li><b>Lugares de anexar marcados</b> — foto dele, foto dela e áudio, na ordem certa (@Image1, @Image2, @Audio1).</li>
+<li><b>Passo a passo sem pular etapa</b> — do login no Higgsfield até baixar e postar.</li>
+<li><b>Configurações exatas</b> — modelo, duração, formato e resolução pra não desperdiçar geração.</li>
+<li><b>Negative prompt</b> — pra evitar rosto deformado, personagem trocado e cara de videogame.</li>
+</ul>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Os dois <span class="gold">co-protagonistas</span></h2>
+<p class="lead">É assim que você prepara as referências: character sheet com frente, perfil, costas e detalhes. Quanto melhor a ficha, mais o personagem fica igualzinho no vídeo.</p>
+<div class="chars">
+<div class="char">
+<img src="personagem-principal.webp" alt="Character sheet do personagem principal: boné SEPULTURA, óculos escuros, blusa preta com listras brancas, bermuda camuflada" loading="lazy">
+<div class="info"><span class="tag">[ADICIONAR FOTO DO PERSONAGEM PRINCIPAL AQUI] = @Image1</span>
+<h3>Ele — o herói do poder dourado</h3>
+<p>Boné preto SEPULTURA em vermelho, óculos quadrados, cavanhaque, blusa preta com três listras brancas, bermuda camuflada e All Star de cano alto. Calmo no meio do caos, protege ela e libera a onda de energia.</p></div>
+</div>
+<div class="char">
+<img src="personagem-feminina.jpg" alt="Ficha da personagem feminina: cabelo cacheado ruivo cobre, uniforme preto com zíper dourado e logo LK" loading="lazy">
+<div class="info"><span class="tag red">[ADICIONAR FOTO DA PERSONAGEM FEMININA AQUI] = @Image2</span>
+<h3>Ela — a co-protagonista ruiva</h3>
+<p>1,65m, cachos ruivo cobre volumosos, uniforme preto com zíper dourado e logo LK. Começa no meio do público, flutua no vórtice, desperta o poder vermelho-cobre e luta costas com costas com ele.</p></div>
+</div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="audio-box">
+<span class="tag">[ADICIONAR ÁUDIO AQUI] = @Audio1</span>
+<h2 style="margin-bottom:0">O CTA que ele <span class="gold">fala no final</span></h2>
+<p class="frase">“Quer fazer um vídeo como este?<br>Comenta cinema, que eu te mando o prompt completo!”</p>
+<audio controls preload="metadata" src="audio-cta.mp3">Seu navegador não suporta o player de áudio.</audio>
+<p style="color:var(--mut);margin-top:14px;font-size:15px">Grave ou gere um áudio curto (uns 5 segundos) com a sua voz falando a sua chamada. O Seedance usa esse áudio como a voz exata do personagem, com a boca sincronizada palavra por palavra.</p>
+</div>
+</div></section>
+
+<section id="passo-a-passo" style="padding-top:0"><div class="wrap">
+<h2>Passo a passo, <span class="gold">sem pular etapa</span></h2>
+<p class="lead">Segue na ordem. Anexa os arquivos <b>antes</b> de gerar — geração grátis é limitada, então confere tudo antes de clicar.</p>
+<ol class="steps">
+<li>Abra o <b>Higgsfield</b> e entre na sua conta. Se ainda não tem, crie uma conta nova.</li>
+<li>Na lista de modelos, escolha <b>Seedance 2.6</b> (o que tem a etiqueta TOP).</li>
+<li>Prepare a foto do personagem principal, de preferência um character sheet com frente, perfil e costas. Esse é o <code>[ADICIONAR FOTO DO PERSONAGEM PRINCIPAL AQUI] = @Image1</code>.</li>
+<li>Prepare a foto da personagem feminina, também em ficha completa. Esse é o <code>[ADICIONAR FOTO DA PERSONAGEM FEMININA AQUI] = @Image2</code>.</li>
+<li>Grave ou gere o áudio do CTA com a sua voz, frase curta e limpa. Esse é o <code>[ADICIONAR ÁUDIO AQUI] = @Audio1</code>.</li>
+<li><b>Anexe os três arquivos nessa ordem:</b> primeiro a foto dele, depois a foto dela, por último o áudio. A ordem define quem é @Image1, @Image2 e @Audio1.</li>
+<li>Copie o prompt aqui embaixo com o botão <b>Copiar prompt</b> e cole no campo de prompt do Seedance 2.6. Se for usar outros personagens, troque a descrição deles pela dos seus, mantendo a trava de identidade.</li>
+<li>Configure antes de gerar: <b>duração 30s</b>, <b>vertical 9:16</b> e a <b>maior resolução disponível</b>.</li>
+<li>Confira anexos, prompt e configurações uma última vez e clique em <b>gerar</b>. Não feche a aba enquanto gera.</li>
+<li>Assista ao resultado inteiro. Se um personagem trocar de rosto ou de roupa, reforce a trava de identidade no prompt e gere de novo — sabendo que cada geração conta.</li>
+<li>Baixe o vídeo em alta qualidade e poste com legenda chamando pra comentar a sua palavra-chave. No TikTok, o CTA é <b>mandar a palavra no direct</b>, não comentar.</li>
+</ol>
+</div></section>
+
+<section id="prompt" style="padding-top:0"><div class="wrap">
+<h2>O prompt <span class="gold">completo</span></h2>
+<p class="lead">Em inglês porque o Seedance 2.6 entende melhor assim — a fala do CTA continua em português, do jeitinho que ele fala no vídeo.</p>
+<div class="prompt-box">
+<div class="prompt-head"><b>🎬 Seedance 2.6 · 30s · 9:16</b>
+<button class="btn" id="copyBtn" type="button">Copiar prompt</button></div>
+<pre id="p">[ADICIONAR FOTO DO PERSONAGEM PRINCIPAL AQUI] = @Image1
+[ADICIONAR FOTO DA PERSONAGEM FEMININA AQUI] = @Image2
+[ADICIONAR ÁUDIO AQUI] = @Audio1
+
+Cinematic supernatural action film, 30 seconds, vertical 9:16, photorealistic Hollywood blockbuster, anamorphic lens, golden horizontal lens flare, shallow depth of field, teal-and-orange color grading, saturated blue sky, harsh midday sunlight in São Paulo, realistic shadows and reflections, subtle film grain. Two co-protagonists with strong screen chemistry, maximum close-ups and interaction between them. Never static camera, never phone angle.
+
+MALE PROTAGONIST — IDENTITY LOCK from @Image1: exactly the man in the reference, same face, athletic build and outfit in every frame: black cap with SEPULTURA in red letters, large square black sunglasses, black mustache and goatee, black long-sleeve shirt with three white stripes on each sleeve, dark camouflage cargo shorts with red symbol on the pocket, black high-top sneakers with white sole and laces, black watch on left wrist, thin silver chain. Golden energy powers. Never change face or outfit, never remove cap or sunglasses, never duplicate him, never show the character sheet in the video.
+
+FEMALE CO-PROTAGONIST — IDENTITY LOCK from @Image2: exactly the woman in the reference, same face and outfit in every frame: 1.65m, fair skin, brown eyes, terracotta lipstick, long voluminous copper-red curly hair pinned on top, elegant black short-sleeve uniform with high collar, gold zipper, gold &quot;LK&quot; logo on left chest, straight black social pants, black low-heel shoes. She awakens copper-red energy powers matching her hair. The only red-curly-haired woman in black uniform in the scene. Never change her face, hair or uniform, never duplicate her, never show the character sheet in the video.
+
+VOICE from @Audio1: the male protagonist speaks at the end with the exact voice, timbre, rhythm and words of the attached audio, perfect Brazilian Portuguese lip-sync, no robot voice, no foreign accent.
+
+CAMERA DIRECTION: 24mm wide-angle for open and chaos shots, 35mm tracking, 85mm close-ups, 135mm extreme close-up. Low-angle hero shots, high-angle crowd shots, Dutch angle in chaos, over-the-shoulder, two-shot framing of both protagonists, 360-degree orbit around the pair. Dolly-in, lateral and reverse tracking, crane up and down, whip pan, controlled handheld, camera flying between objects, dramatic slow motion.
+
+0–5s: Aerial shot descending between downtown São Paulo skyscrapers over crowded Paulista Avenue. Low-angle lateral tracking 35mm: he walks giant in frame through the crowd, sun on his sunglasses. She crosses beside him, red curls bouncing, their shoulders almost touch — slow-motion eye contact through his sunglasses, she looks back at him curious. Colossal shadow swallows the avenue, wind rises, papers fly, she grabs her hair and looks up in fear, he stays calm looking at the sky.
+
+5–10s: Extreme low-angle 24mm from the ground: blue sky tears open into an incandescent golden rift, clouds spiraling into a colossal vortex. Whip pan to her terrified close-up 85mm, then to his calm close-up, golden light reflecting in his sunglasses. He steps in front of her, shielding her with his body as debris starts flying past them.
+
+10–15s: Handheld Dutch-angle 24mm chaos: objects sucked upward in spiral, pedestrians floating, cars rotating in the air. She starts floating, red curls pulled upward — he grabs her hand mid-air and pulls her down beside him, both feet planting on the asphalt as golden energy anchors them. Two-shot hero framing: him holding her hand, her other hand raised, copper-red sparks igniting around her fingers for the first time. She stares at her own glowing hand in shock.
+
+15–20s: Slow dolly-in 85mm to extreme close-up 135mm on his sunglasses, vortex reflected in the lenses. He raises his free hand, golden aura igniting. Beside him, she raises her glowing hand too, copper-red aura swirling through her curls, hair floating with energy, expression turning from fear to determination. They nod at each other, united.
+
+20–25s: 360-degree orbit 35mm around the pair in slow motion, back to back: he releases a golden shockwave, she releases a copper-red wave, both energies merge into one colossal luminous barrier protecting the whole crowd, cars and debris freeze mid-air, then descend gently. Crane down 24mm: vortex contracts and closes in a golden-red flash, vehicles land undamaged, papers fall like snow, blue sky returns. They stand side by side in the middle of the avenue, auras fading, crowd staring in awe.
+
+25–30s: Silence, golden dust in the air. Reverse tracking 85mm: he adjusts his sunglasses with two fingers, she fixes her curls and smiles, both walk toward camera together and stop in medium two-shot. He looks straight into the lens and SPEAKS with the exact voice from @Audio1, perfect lip-sync word by word: &quot;Quer fazer um vídeo como este? Comenta cinema, que eu te mando o prompt completo!&quot; On &quot;Comenta cinema&quot; he points down toward the comments and she points down too, smiling and nodding at the camera. Fast dolly-in to his face close-up, her smiling beside him, city reflected in his sunglasses. Hard cut to black.
+
+AUDIO: epic orchestral Hollywood trailer score rising to climax, deep sub-bass in the vortex, wind, horns, muffled screams, dramatic silence before the energy wave, colossal impact on power release. Music ducks under his final speech, his voice clean and loud above the score. No other dialogue.
+
+NEGATIVE: no text, no subtitles, no logo, no watermark, no cartoon, no anime, no video-game CGI, no deformed faces, no character swapping, no duplicated people, no extra limbs, no outfit changes, no static camera, no phone angle, no blur, no night, no rain, no character sheet visible, no robot voice, no foreign accent.</pre>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Configurações <span class="gold">exatas</span></h2>
+<div class="settings">
+<div class="set"><div class="v">Seedance 2.6</div><div class="k">Modelo no Higgsfield</div></div>
+<div class="set"><div class="v">30s</div><div class="k">Duração</div></div>
+<div class="set"><div class="v">9:16</div><div class="k">Vertical, tela cheia</div></div>
+<div class="set"><div class="v">3 anexos</div><div class="k">Foto dele + foto dela + áudio</div></div>
+</div>
+<div class="warn"><b>Aviso honesto:</b> no print da conta em 21/12, o Seedance 2.6 mostrava <b>1 geração grátis</b> (4K, 4–30s). Oferta de geração grátis <b>pode mudar a qualquer momento e não é ilimitada</b> — confere o que a sua conta mostra antes de gerar e não desperdiça a geração: anexos e configurações primeiro, gerar por último.</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Perguntas <span class="gold">frequentes</span></h2>
+<details><summary>Posso trocar os personagens pelos meus?</summary><p>Pode — e deve, se quiser a sua cara no vídeo. Troque as duas fotos pelas suas fichas de personagem e ajuste a descrição de roupa e aparência no prompt. Mantém a trava de identidade, as câmeras e a estrutura da cena.</p></details>
+<details><summary>E se eu não tiver o áudio do CTA?</summary><p>Grave no celular uma frase curta e limpa, sem barulho de fundo, ou gere a voz numa ferramenta de áudio. Uns 5 segundos bastam: é essa voz que o personagem usa no final, com lip-sync.</p></details>
+<details><summary>O personagem trocou de rosto no meio do vídeo. E agora?</summary><p>Usa um character sheet melhor (frente, perfil, costas e detalhes na mesma imagem), reforça no prompt que é o mesmo rosto e a mesma roupa em todos os quadros e gera de novo. Lembra que geração grátis é limitada.</p></details>
+<details><summary>Funciona em outro modelo além do Seedance 2.6?</summary><p>A estrutura da cena funciona em outros geradores de vídeo com referência de imagem e áudio, mas o prompt foi escrito e ajustado pro Seedance 2.6. Em outro modelo, o resultado pode variar.</p></details>
+<details><summary>Posso usar pra divulgar minha empresa?</summary><p>Pode. Troca a frase do CTA pela chamada do seu negócio, mantém a cena de cinema e usa o vídeo como comercial. Se quiser que a Josué Santos Tech faça pra você, comenta ORÇAMENTO no Instagram @josuesantostech.</p></details>
+</div></section>
+
+<div class="final"><div class="wrap">
+<h2>Quer uma cena de cinema<br><span class="gold">pra sua empresa?</span></h2>
+<p class="lead" style="margin-left:auto;margin-right:auto">Vídeos com IA, avatares, mascotes e sites — comerciais com cara de Hollywood que cabem no seu bolso. Comenta <b style="color:var(--gold2)">ORÇAMENTO</b> no Instagram @josuesantostech ou entra no site:</p>
+<a class="btn" href="https://josuesantosia.com.br">Ir para josuesantosia.com.br</a>
+</div></div>
+
+<footer><div class="wrap">
+<img src="logo.png" alt="Josué Santos Tech">
+<p>Josué Santos Tech · Vídeos com IA · <a href="https://josuesantosia.com.br">josuesantosia.com.br</a></p>
+</div></footer>
+
+<script>
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var btn=this;
+  var text=document.getElementById('p').innerText;
+  function done(){btn.textContent='Copiado ✅';setTimeout(function(){btn.textContent='Copiar prompt';},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+  }else{fallback();}
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){btn.textContent='Selecione e copie o texto';}
+    document.body.removeChild(ta);
+  }
+});
+</script>
+</body>
+</html>
